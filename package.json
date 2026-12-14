@@ -1,0 +1,31 @@
+{
+  "name": "football-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,green \"tsx watch server/index.ts\" \"vite\"",
+    "server": "tsx server/index.ts",
+    "start": "tsx server/index.ts",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "express": "^5.3.0",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15"
+  }
+}
