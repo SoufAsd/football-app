@@ -1,4 +1,5 @@
 import { Trophy, Zap } from 'lucide-react';
+import { useI18n } from '../i18n';
 import type { TeamStanding } from '../types';
 import { TeamBadge } from './TeamBadge';
 
@@ -13,16 +14,17 @@ export function StandingsTab({
   isAdmin,
   onGenerateKnockouts,
 }: StandingsTabProps) {
+  const { t } = useI18n();
   return (
     <div className="space-y-6">
       <div className="sport-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[26px] p-5">
         <div>
           <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
             <Trophy className="h-5 w-5 text-[var(--accent)]" />
-            Tournament Standings
+            {t('tournamentStandings')}
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
-            Ranked by Points, Goal Difference, Goals For, and Fair Play.
+            {t('standingsSubtitle')}
           </p>
         </div>
 
@@ -35,7 +37,7 @@ export function StandingsTab({
                 className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-2 text-xs font-bold text-[var(--accent)] hover:opacity-90 transition"
               >
                 <Zap className="h-3.5 w-3.5" />
-                Create Semifinals (Top 4)
+                {t('createSemis')}
               </button>
             )}
             {standings.length >= 2 && (
@@ -45,7 +47,7 @@ export function StandingsTab({
                 className="inline-flex items-center gap-1.5 rounded-full sport-pill-active px-4 py-2 text-xs font-bold transition"
               >
                 <Trophy className="h-3.5 w-3.5" />
-                Create Final (Top 2)
+                {t('createFinal')}
               </button>
             )}
           </div>

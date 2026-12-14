@@ -24,6 +24,7 @@ import {
   X,
 } from 'lucide-react';
 import { api } from './api/client';
+import { useI18n, type Lang } from './i18n';
 import { AccountModal } from './components/AccountModal';
 import { AdminTab } from './components/AdminTab';
 import { AuthScreen } from './components/AuthScreen';
@@ -62,6 +63,7 @@ type TabId = 'overview' | 'standings' | 'matches' | 'draw' | 'stats' | 'admin';
 type ThemeId = 'dark' | 'light';
 
 export function App() {
+  const { lang, setLang, t } = useI18n();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
   const [state, setState] = useState<TournamentState | null>(null);
@@ -210,7 +212,7 @@ export function App() {
   if (!authChecked) {
     return (
       <div className="min-h-screen flex items-center justify-center text-xs font-semibold text-slate-400">
-        Loading Tournoi Football...
+        {t('loadingApp')}
       </div>
     );
   }
@@ -269,10 +271,10 @@ export function App() {
             </div>
             <div>
               <h1 className="text-lg font-extrabold text-white">
-                Add Your Phone Number
+                {t('addPhoneTitle')}
               </h1>
               <p className="text-xs text-slate-400">
-                Signed in as {user.email ?? user.displayName}
+                {t('signedInAs')} {user.email ?? user.displayName}
               </p>
             </div>
           </div>
@@ -286,13 +288,13 @@ export function App() {
                   size="lg"
                 />
                 <div className="min-w-0">
-                  <div className="text-xs font-bold text-white">Profile Photo</div>
-                  <div className="text-[11px] text-slate-400">Optional</div>
+                  <div className="text-xs font-bold text-white">{t('profilePhoto')}</div>
+                  <div className="text-[11px] text-slate-400">{t('optional')}</div>
                 </div>
               </div>
               <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full sport-pill-active px-3 py-1.5 text-[11px] font-extrabold shrink-0">
                 <Camera className="h-3.5 w-3.5" />
-                Upload
+                {t('upload')}
                 <input
                   type="file"
                   accept="image/*"
@@ -315,7 +317,7 @@ export function App() {
 
             <div>
               <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Your Name
+                {t('yourName')}
               </label>
               <input
                 type="text"
@@ -329,7 +331,7 @@ export function App() {
 
             <div>
               <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Moroccan Phone Number (WhatsApp)
+                {t('moroccanPhone')}
               </label>
               <input
                 type="tel"
@@ -353,7 +355,7 @@ export function App() {
               disabled={phoneSaving}
               className="w-full rounded-full sport-pill-active py-3 text-sm font-extrabold disabled:opacity-50 transition"
             >
-              {phoneSaving ? 'Saving...' : 'Continue'}
+              {phoneSaving ? t('saving') : t('continueBtn')}
             </button>
           </form>
 
@@ -365,7 +367,7 @@ export function App() {
             }}
             className="w-full text-center text-xs font-semibold text-slate-400 hover:text-white transition"
           >
-            Sign out & use a different Google account
+            {t('signOutDiffGoogle')}
           </button>
         </div>
       </div>
@@ -381,10 +383,10 @@ export function App() {
           </div>
           <div className="space-y-1.5">
             <h1 className="text-lg font-extrabold text-white">
-              Waiting for Admin Approval
+              {t('waitingApprovalTitle')}
             </h1>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Your account (<strong>{user.email}</strong> • {user.phone}) has been sent to the tournament admin. Once approved, tap below to enter.
+              <strong>{user.email}</strong> • {user.phone}
             </p>
           </div>
           <div className="flex flex-col gap-2.5">
@@ -399,7 +401,7 @@ export function App() {
                   if (res.user.status === 'approved') {
                     await loadTournament();
                   } else {
-                    showToast('Still waiting for admin approval');
+                    showToast(t('stillWaiting'));
                   }
                 } finally {
                   setCheckingApproval(false);
@@ -410,7 +412,7 @@ export function App() {
               <RefreshCw
                 className={`h-3.5 w-3.5 ${checkingApproval ? 'animate-spin' : ''}`}
               />
-              {checkingApproval ? 'Checking...' : 'Check Approval Status'}
+              {checkingApproval ? t('checking') : t('checkApprovalStatus')}
             </button>
             <button
               type="button"
@@ -420,7 +422,7 @@ export function App() {
               }}
               className="rounded-full bg-white/[0.06] py-2.5 text-xs font-bold text-slate-300 hover:bg-white/[0.1] transition"
             >
-              Sign Out
+              {t('signOut')}
             </button>
           </div>
         </div>
@@ -456,7 +458,7 @@ export function App() {
   if (!state) {
     return (
       <div className="min-h-screen flex items-center justify-center text-xs font-semibold text-slate-400">
-        Loading tournament data...
+        {t('loadingData')}
       </div>
     );
   }
@@ -680,18 +682,18 @@ export function App() {
     shortLabel: string;
     icon: typeof Trophy;
   }> = [
-    { id: 'overview', label: 'Overview', shortLabel: 'Home', icon: LayoutDashboard },
-    { id: 'standings', label: 'Standings', shortLabel: 'Table', icon: Trophy },
-    { id: 'matches', label: 'Matches', shortLabel: 'Matches', icon: Calendar },
+    { id: 'overview', label: t('navOverview'), shortLabel: t('navHome'), icon: LayoutDashboard },
+    { id: 'standings', label: t('navStandings'), shortLabel: t('navTable'), icon: Trophy },
+    { id: 'matches', label: t('navMatches'), shortLabel: t('navMatches'), icon: Calendar },
     {
       id: 'draw',
-      label: isAdmin ? 'Team Draw & 30 Players' : 'Teams & Squads',
-      shortLabel: isAdmin ? 'Draw' : 'Teams',
+      label: isAdmin ? t('navDrawAdmin') : t('navDrawPlayer'),
+      shortLabel: isAdmin ? t('navDrawShortAdmin') : t('navDrawShortPlayer'),
       icon: Sparkles,
     },
-    { id: 'stats', label: 'Scorers & Cards', shortLabel: 'Stats', icon: Award },
+    { id: 'stats', label: t('navStats'), shortLabel: t('navStatsShort'), icon: Award },
     ...(isAdmin
-      ? [{ id: 'admin' as TabId, label: 'Admin', shortLabel: 'Admin', icon: Shield }]
+      ? [{ id: 'admin' as TabId, label: t('navAdmin'), shortLabel: t('navAdmin'), icon: Shield }]
       : []),
   ];
 
@@ -733,16 +735,16 @@ export function App() {
                 )}
                 <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
                   <span>
-                    <strong className="text-[var(--accent)]">{joinedCount}</strong> / {state.players.length} Joined
+                    <strong className="text-[var(--accent)]">{joinedCount}</strong> / {state.players.length} {t('joined')}
                   </span>
                   <span className="text-slate-600">•</span>
-                  <span>{state.teams.length} Teams</span>
+                  <span>{state.teams.length} {t('teamsWord')}</span>
                   {liveCount > 0 && (
                     <>
                       <span className="text-slate-600">•</span>
                       <span className="inline-flex items-center gap-1 font-bold text-[var(--accent)]">
                         <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse" />
-                        {liveCount} LIVE
+                        {liveCount} {t('live')}
                       </span>
                     </>
                   )}
@@ -778,11 +780,34 @@ export function App() {
               })}
             </nav>
 
-            {/* Right Controls: Theme Switcher + User Menu */}
+            {/* Right Controls: Language + Theme Switcher + User Menu */}
             <div className="flex items-center gap-2 shrink-0">
+              <div className="hidden sm:inline-flex items-center gap-0.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5">
+                {(
+                  [
+                    { id: 'en', label: 'EN' },
+                    { id: 'fr', label: 'FR' },
+                    { id: 'ar', label: 'AR' },
+                  ] as Array<{ id: Lang; label: string }>
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setLang(opt.id)}
+                    className={`rounded-full px-2 py-1 text-[10px] font-bold transition ${
+                      lang === opt.id
+                        ? 'sport-pill-active'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+
               <button
                 type="button"
-                onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+                onClick={() => setTheme((tMode) => (tMode === 'dark' ? 'light' : 'dark'))}
                 title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
                 className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-[11px] font-bold text-slate-200 hover:border-[var(--border-strong)] transition"
               >
@@ -791,7 +816,7 @@ export function App() {
                 ) : (
                   <Sun className="h-3.5 w-3.5 text-[var(--accent)]" />
                 )}
-                <span>{theme === 'dark' ? 'Dark' : 'Light'}</span>
+                <span>{theme === 'dark' ? t('dark') : t('light')}</span>
               </button>
 
               <div className="relative" ref={menuRef}>
@@ -971,6 +996,7 @@ export function App() {
                                 name={user.displayName}
                                 avatarUrl={user.avatarUrl}
                                 size="lg"
+                                previewable={false}
                               />
                               <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-ink)] shadow">
                                 <Camera className="h-3 w-3" />
@@ -1023,10 +1049,39 @@ export function App() {
                           </button>
                         </div>
 
+                        {/* Segmented Language Switcher */}
+                        <div className="space-y-1.5">
+                          <span className="block px-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            {t('language')}
+                          </span>
+                          <div className="grid grid-cols-3 gap-1 rounded-full bg-black/40 p-1 border border-[var(--border-subtle)]">
+                            {(
+                              [
+                                { id: 'en', label: 'English' },
+                                { id: 'fr', label: 'Français' },
+                                { id: 'ar', label: 'الدارجة' },
+                              ] as Array<{ id: Lang; label: string }>
+                            ).map((opt) => (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                onClick={() => setLang(opt.id)}
+                                className={`rounded-full py-2 text-xs font-bold transition ${
+                                  lang === opt.id
+                                    ? 'sport-pill-active'
+                                    : 'text-slate-400'
+                                }`}
+                              >
+                                {opt.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
                         {/* Segmented Light / Dark Switcher */}
                         <div className="space-y-1.5">
                           <span className="block px-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                            Appearance (Volt Lime)
+                            {t('appearance')}
                           </span>
                           <div className="grid grid-cols-2 gap-1.5 rounded-full bg-black/40 p-1 border border-[var(--border-subtle)]">
                             <button
@@ -1039,7 +1094,7 @@ export function App() {
                               }`}
                             >
                               <Moon className="h-3.5 w-3.5" />
-                              Dark
+                              {t('dark')}
                             </button>
                             <button
                               type="button"
@@ -1051,7 +1106,7 @@ export function App() {
                               }`}
                             >
                               <Sun className="h-3.5 w-3.5" />
-                              Light
+                              {t('light')}
                             </button>
                           </div>
                         </div>
@@ -1139,15 +1194,13 @@ export function App() {
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 py-5 sm:py-7 pb-28 md:pb-10">
         {!isAdmin && !user.playerId && (
           <div className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-2.5 text-xs text-slate-200">
-            <span>
-              Link your player profile to vote for your team captain.
-            </span>
+            <span>{t('linkPlayerBanner')}</span>
             <button
               type="button"
               onClick={() => setAccountOpen(true)}
               className="shrink-0 rounded-full bg-[var(--accent)] px-3 py-1 text-[11px] font-bold text-[var(--accent-ink)] transition"
             >
-              Link Player
+              {t('linkPlayerBtn')}
             </button>
           </div>
         )}

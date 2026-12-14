@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Camera, Save, Shield, Trash2, User as UserIcon, X } from 'lucide-react';
 import { api } from '../api/client';
+import { useI18n } from '../i18n';
 import type { AuthUser, Player } from '../types';
 import { resizeImageToDataUrl } from '../utils/image';
 import { normalizeMoroccanPhone } from '../utils/phone';
@@ -20,6 +21,7 @@ export function AccountModal({
   onClose,
   onUpdated,
 }: AccountModalProps) {
+  const { t } = useI18n();
   const [displayName, setDisplayName] = useState(user.displayName);
   const [phone, setPhone] = useState(user.phone ?? '');
   const [playerId, setPlayerId] = useState(user.playerId ?? '');
@@ -83,10 +85,10 @@ export function AccountModal({
               <UserIcon className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white">My Account</h2>
+              <h2 className="text-sm font-bold text-white">{t('myAccount')}</h2>
               <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
                 <Shield className="h-3 w-3 text-[var(--accent)]" />
-                Role:{' '}
+                {t('roleLabel')}:{' '}
                 <strong className="uppercase text-slate-200">{user.role}</strong>
               </span>
             </div>
@@ -106,16 +108,16 @@ export function AccountModal({
             <div className="flex items-center gap-3 min-w-0">
               <PlayerAvatar name={displayName} avatarUrl={avatarUrl} size="lg" />
               <div className="min-w-0">
-                <div className="text-xs font-bold text-white">Profile Photo</div>
+                <div className="text-xs font-bold text-white">{t('profilePhoto')}</div>
                 <div className="text-[11px] text-slate-400 truncate">
-                  {user.email ?? 'Shown on player lists'}
+                  {user.email ?? ''}
                 </div>
               </div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
               <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full sport-pill-active px-3 py-1.5 text-[11px] font-extrabold">
                 <Camera className="h-3.5 w-3.5" />
-                Upload
+                {t('upload')}
                 <input
                   type="file"
                   accept="image/*"
@@ -138,7 +140,7 @@ export function AccountModal({
 
           <div>
             <label className="mb-1 block text-[11px] font-semibold uppercase text-slate-400">
-              Display Name
+              {t('displayName')}
             </label>
             <input
               type="text"
@@ -151,7 +153,7 @@ export function AccountModal({
 
           <div>
             <label className="mb-1 block text-[11px] font-semibold uppercase text-slate-400">
-              Moroccan Phone Number
+              {t('moroccanPhoneLabel')}
             </label>
             <input
               type="tel"
@@ -164,7 +166,7 @@ export function AccountModal({
 
           <div>
             <label className="mb-1 block text-[11px] font-semibold uppercase text-slate-400">
-              Linked Tournament Player (Optional)
+              {t('linkedPlayer')}
             </label>
             <AppSelect
               value={playerId}
@@ -193,7 +195,7 @@ export function AccountModal({
             className="inline-flex w-full items-center justify-center gap-2 rounded-full sport-pill-active py-2.5 text-xs font-extrabold disabled:opacity-50 transition"
           >
             <Save className="h-4 w-4" />
-            {saving ? 'Saving...' : 'Save Account Changes'}
+            {saving ? t('saving') : t('saveAccount')}
           </button>
         </form>
       </div>

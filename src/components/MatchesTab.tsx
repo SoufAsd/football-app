@@ -8,6 +8,7 @@ import {
   Square,
 } from 'lucide-react';
 import type { Match, MatchStage, MatchStatus, Player, Team } from '../types';
+import { useI18n } from '../i18n';
 import { getMatchScore, sortEventsByMinute, uid } from '../utils/tournament';
 import { AppSelect } from './AppSelect';
 import { TeamBadge } from './TeamBadge';
@@ -40,6 +41,7 @@ export function MatchesTab({
   onGenerateSchedule,
   onAddCustomMatch,
 }: MatchesTabProps) {
+  const { t } = useI18n();
   const [statusFilter, setStatusFilter] = useState<'all' | MatchStatus>('all');
   const [showAddForm, setShowAddForm] = useState(false);
   const [showSchedulePanel, setShowSchedulePanel] = useState(false);
@@ -119,7 +121,7 @@ export function MatchesTab({
                     : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.1]'
                 }`}
               >
-                {st} ({count})
+                {t(st)} ({count})
               </button>
             );
           })}
@@ -134,7 +136,7 @@ export function MatchesTab({
                 onChange={(e) => setDoubleRR(e.target.checked)}
                 className="rounded border-white/20 bg-black/40 text-[var(--accent)] focus:ring-[var(--accent)]"
               />
-              Double Round-Robin
+              {t('doubleRR')}
             </label>
 
             <button
@@ -143,7 +145,7 @@ export function MatchesTab({
               className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface-2)] px-4 py-2 text-xs font-bold text-white hover:bg-[var(--bg-elevated)] transition"
             >
               <RefreshCw className="h-3.5 w-3.5 text-[var(--accent)]" />
-              {matches.length === 0 ? 'Generate Schedule' : 'Configure & Regenerate'}
+              {matches.length === 0 ? t('generateSchedule') : t('configureRegen')}
             </button>
 
             <button
@@ -152,7 +154,7 @@ export function MatchesTab({
               className="inline-flex items-center gap-1.5 rounded-full sport-pill-active px-4 py-2 text-xs font-bold transition"
             >
               <Plus className="h-3.5 w-3.5" />
-              Add Match
+              {t('addMatch')}
             </button>
           </div>
         )}
@@ -341,12 +343,12 @@ export function MatchesTab({
         <div className="sport-card rounded-[26px] border-dashed py-16 text-center space-y-3">
           <Calendar className="mx-auto h-8 w-8 text-slate-600" />
           <p className="text-sm font-semibold text-slate-300">
-            No matches found
+            {t('noMatchesFound')}
           </p>
           <p className="text-xs text-slate-500">
             {isAdmin
-              ? `Click "Generate Schedule" to create all round-robin fixtures for your ${teams.length} teams.`
-              : 'Fixtures will appear here once the schedule is published.'}
+              ? t('generateSchedule')
+              : t('fixturesSoon')}
           </p>
         </div>
       ) : (
@@ -434,7 +436,7 @@ export function MatchesTab({
                     <div className="mt-4 border-t border-[var(--border-subtle)] pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
                       {events.length === 0 ? (
                         <span className="text-slate-500">
-                          {isAdmin ? 'Click to log goals & cards' : 'No match events yet'}
+                          {isAdmin ? t('clickLogEvents') : t('noEventsYet')}
                         </span>
                       ) : (
                         <div className="flex flex-wrap gap-1.5">
@@ -473,7 +475,7 @@ export function MatchesTab({
                         </div>
                       )}
                       <span className="font-bold text-[var(--accent)] opacity-0 group-hover:opacity-100 transition">
-                        {isAdmin ? 'Manage →' : 'View →'}
+                        {isAdmin ? `${t('manage')} →` : `${t('view')} →`}
                       </span>
                     </div>
                   </button>

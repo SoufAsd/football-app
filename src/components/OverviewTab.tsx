@@ -8,6 +8,7 @@ import {
   Users,
 } from 'lucide-react';
 import type { Match, PlayerStats, Team, TeamStanding } from '../types';
+import { useI18n } from '../i18n';
 import { getMatchScore } from '../utils/tournament';
 import { PlayerAvatar } from './PlayerAvatar';
 import { TeamBadge } from './TeamBadge';
@@ -37,6 +38,7 @@ export function OverviewTab({
   onSelectMatch,
   onNavigate,
 }: OverviewTabProps) {
+  const { t } = useI18n();
   const finishedCount = matches.filter((m) => m.status === 'finished').length;
   const liveMatches = matches.filter((m) => m.status === 'live');
   const totalGoals = playerStats.reduce((acc, s) => acc + s.goals + s.ownGoals, 0);
@@ -112,7 +114,7 @@ export function OverviewTab({
                         className="text-[11px] font-bold uppercase tracking-widest opacity-80"
                         style={{ color: 'var(--hero-muted)' }}
                       >
-                        Top Event • {featuredMatch.pitch ?? 'Pitch 1'}
+                        {t('topEvent')} • {featuredMatch.pitch ?? 'Pitch 1'}
                       </span>
                       <h2 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight leading-none mt-0.5">
                         {stageLabel(featuredMatch)}
@@ -129,7 +131,7 @@ export function OverviewTab({
                       {isLive && (
                         <span className="h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
                       )}
-                      {isLive ? 'Ongoing' : isFinished ? 'Full Time' : 'Up Coming'}
+                      {isLive ? t('ongoing') : isFinished ? t('fullTime') : t('upcoming')}
                     </span>
                   </div>
 
@@ -149,7 +151,7 @@ export function OverviewTab({
                         className="text-[11px] font-bold uppercase tracking-wider mb-1"
                         style={{ color: 'var(--hero-muted)' }}
                       >
-                        {isLive ? 'Live Score' : isFinished ? 'Final Score' : 'Kickoff'}
+                        {isLive ? t('liveScore') : isFinished ? t('finalScore') : t('kickoff')}
                       </span>
                       <div className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums leading-none">
                         {featuredMatch.status === 'scheduled'
@@ -160,7 +162,7 @@ export function OverviewTab({
                         className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold opacity-80 group-hover:translate-x-0.5 transition-transform"
                         style={{ color: 'var(--hero-muted)' }}
                       >
-                        Tap to {isLive ? 'log events' : 'view match'}
+                        {isLive ? t('tapLogEvents') : t('tapViewMatch')}
                         <ChevronRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
@@ -180,18 +182,18 @@ export function OverviewTab({
           ) : (
             <div className="sport-card rounded-[28px] p-6 flex flex-col items-center justify-center text-center min-h-[210px]">
               <Calendar className="h-8 w-8 text-[var(--accent)] mb-2" />
-              <p className="text-sm font-bold text-white">No matches scheduled yet</p>
+              <p className="text-sm font-bold text-white">{t('noMatchesYet')}</p>
               {isAdmin ? (
                 <button
                   type="button"
                   onClick={() => onNavigate('matches')}
                   className="mt-3 rounded-full sport-pill-active px-4 py-2 text-xs font-bold"
                 >
-                  Generate Schedule
+                  {t('generateSchedule')}
                 </button>
               ) : (
                 <p className="mt-1 text-xs text-slate-400">
-                  Fixtures will appear here once the schedule is published.
+                  {t('fixturesSoon')}
                 </p>
               )}
             </div>
@@ -202,7 +204,7 @@ export function OverviewTab({
         <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
           <div className="sport-card rounded-[22px] p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between text-slate-400">
-              <span className="text-[11px] font-bold uppercase tracking-wider">Players In</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider">{t('playersIn')}</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
                 <Users className="h-4 w-4" />
               </span>
@@ -217,14 +219,14 @@ export function OverviewTab({
                 </span>
               </div>
               <div className="mt-1 text-[11px] text-slate-400">
-                across {teams.length} teams
+                {t('acrossTeams')} {teams.length} {t('teamsWord')}
               </div>
             </div>
           </div>
 
           <div className="sport-card rounded-[22px] p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between text-slate-400">
-              <span className="text-[11px] font-bold uppercase tracking-wider">Played</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider">{t('played')}</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
                 <Calendar className="h-4 w-4" />
               </span>
@@ -241,10 +243,10 @@ export function OverviewTab({
               <div className="mt-1 text-[11px] text-slate-400">
                 {liveMatches.length > 0 ? (
                   <span className="font-bold text-[var(--accent)]">
-                    ● {liveMatches.length} live now
+                    ● {liveMatches.length} {t('liveNow')}
                   </span>
                 ) : (
-                  'Total fixtures'
+                  t('totalFixtures')
                 )}
               </div>
             </div>
@@ -252,7 +254,7 @@ export function OverviewTab({
 
           <div className="sport-card rounded-[22px] p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between text-slate-400">
-              <span className="text-[11px] font-bold uppercase tracking-wider">Goals</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider">{t('goals')}</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/15 text-amber-400">
                 <Flame className="h-4 w-4" />
               </span>
@@ -263,15 +265,15 @@ export function OverviewTab({
               </div>
               <div className="mt-1 text-[11px] text-slate-400">
                 {finishedCount > 0
-                  ? `${(totalGoals / finishedCount).toFixed(1)} per match`
-                  : 'No finished yet'}
+                  ? `${(totalGoals / finishedCount).toFixed(1)} ${t('perMatch')}`
+                  : t('noFinishedYet')}
               </div>
             </div>
           </div>
 
           <div className="sport-card rounded-[22px] p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between text-slate-400">
-              <span className="text-[11px] font-bold uppercase tracking-wider">Cards</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider">{t('cards')}</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-500/15 text-rose-400">
                 <ShieldAlert className="h-4 w-4" />
               </span>
@@ -297,14 +299,14 @@ export function OverviewTab({
           <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
             <div className="flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-[var(--accent)]" />
-              <h2 className="font-bold text-white text-sm">League Standings</h2>
+              <h2 className="font-bold text-white text-sm">{t('leagueStandings')}</h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('standings')}
               className="rounded-full bg-white/[0.06] px-3 py-1 text-[11px] font-bold text-[var(--accent)] hover:bg-white/[0.1] transition"
             >
-              View All →
+              {t('viewAll')} →
             </button>
           </div>
           <div className="overflow-x-auto">
@@ -383,21 +385,21 @@ export function OverviewTab({
           <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-[var(--accent)]" />
-              <h2 className="font-bold text-white text-sm">Match Center</h2>
+              <h2 className="font-bold text-white text-sm">{t('matchCenter')}</h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('matches')}
               className="rounded-full bg-white/[0.06] px-3 py-1 text-[11px] font-bold text-[var(--accent)] hover:bg-white/[0.1] transition"
             >
-              All Matches →
+              {t('allMatches')} →
             </button>
           </div>
 
           <div className="p-3.5 space-y-2.5 flex-1">
             {recentAndUpcoming.length === 0 ? (
               <div className="p-8 text-center text-xs text-slate-500">
-                No matches scheduled yet.
+                {t('noMatchesYet')}.
                 {isAdmin && (
                   <>
                     {' '}
@@ -406,7 +408,7 @@ export function OverviewTab({
                       onClick={() => onNavigate('matches')}
                       className="text-[var(--accent)] underline font-semibold"
                     >
-                      Generate schedule
+                      {t('generateSchedule')}
                     </button>
                   </>
                 )}
@@ -484,20 +486,20 @@ export function OverviewTab({
           <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
             <div className="flex items-center gap-2">
               <Award className="h-4 w-4 text-[var(--accent)]" />
-              <h2 className="font-bold text-white text-sm">Top Goal Scorers</h2>
+              <h2 className="font-bold text-white text-sm">{t('topGoalScorers')}</h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('stats')}
               className="rounded-full bg-white/[0.06] px-3 py-1 text-[11px] font-bold text-[var(--accent)] hover:bg-white/[0.1] transition"
             >
-              Leaderboard →
+              {t('leaderboard')} →
             </button>
           </div>
           <div className="divide-y divide-[var(--border-subtle)]">
             {topScorers.length === 0 ? (
               <div className="p-6 text-center text-xs text-slate-500">
-                No goals scored yet.
+                {t('noGoalsYet')}
               </div>
             ) : (
               topScorers.map((st, idx) => (
@@ -542,20 +544,20 @@ export function OverviewTab({
           <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
             <div className="flex items-center gap-2">
               <ShieldAlert className="h-4 w-4 text-rose-400" />
-              <h2 className="font-bold text-white text-sm">Yellow & Red Cards</h2>
+              <h2 className="font-bold text-white text-sm">{t('yellowRedCards')}</h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('stats')}
               className="rounded-full bg-white/[0.06] px-3 py-1 text-[11px] font-bold text-[var(--accent)] hover:bg-white/[0.1] transition"
             >
-              All Discipline →
+              {t('allDiscipline')} →
             </button>
           </div>
           <div className="divide-y divide-[var(--border-subtle)]">
             {cardLeaders.length === 0 ? (
               <div className="p-6 text-center text-xs text-slate-500">
-                No cards issued yet — clean tournament!
+                {t('noCardsYet')}
               </div>
             ) : (
               cardLeaders.map((st) => (

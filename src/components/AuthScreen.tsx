@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Award, Flame, Phone, ShieldCheck, Trophy, Users } from 'lucide-react';
 import { api } from '../api/client';
+import { useI18n, type Lang } from '../i18n';
 import type { AuthUser } from '../types';
 import { PitchBackdrop } from './PitchBackdrop';
 
@@ -34,6 +35,7 @@ declare global {
 }
 
 export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
+  const { lang, setLang, t } = useI18n();
   const [googleClientId, setGoogleClientId] = useState<string>(
     import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
   );
@@ -112,6 +114,32 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
       <PitchBackdrop />
 
       <div className="relative z-10 w-full max-w-md space-y-4">
+        {/* Language Switcher */}
+        <div className="flex justify-center">
+          <div className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 shadow-sm backdrop-blur-xl">
+            {(
+              [
+                { id: 'en', label: 'EN' },
+                { id: 'fr', label: 'FR' },
+                { id: 'ar', label: 'الدارجة' },
+              ] as Array<{ id: Lang; label: string }>
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setLang(opt.id)}
+                className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                  lang === opt.id
+                    ? 'sport-pill-active'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Football Matchday Hero Banner */}
         <div
           className="relative overflow-hidden rounded-[28px] p-6 shadow-2xl"
@@ -144,7 +172,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
               }}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse" />
-              Matchday League
+              {t('matchdayLeague')}
             </span>
             <Trophy className="h-6 w-6 stroke-[2.5]" />
           </div>
@@ -157,19 +185,19 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
               className="text-xs font-semibold leading-relaxed"
               style={{ color: 'var(--hero-muted)' }}
             >
-              Step onto the pitch — live scores, league table, squad draws, and team captain voting.
+              {t('authSubtitle')}
             </p>
           </div>
 
           <div className="relative mt-4 flex flex-wrap gap-1.5">
             <span className="inline-flex items-center gap-1 rounded-full bg-black/15 px-2.5 py-1 text-[10px] font-extrabold">
-              <Flame className="h-3 w-3" /> Live Goals
+              <Flame className="h-3 w-3" /> {t('pillLiveGoals')}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-black/15 px-2.5 py-1 text-[10px] font-extrabold">
-              <Users className="h-3 w-3" /> Squad Draw
+              <Users className="h-3 w-3" /> {t('pillSquadDraw')}
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-black/15 px-2.5 py-1 text-[10px] font-extrabold">
-              <Award className="h-3 w-3" /> Top Scorers
+              <Award className="h-3 w-3" /> {t('pillTopScorers')}
             </span>
           </div>
         </div>
@@ -178,16 +206,16 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
         <div className="sport-card rounded-[28px] p-6 shadow-2xl space-y-5">
           <div className="text-center space-y-1">
             <h2 className="text-base font-extrabold text-white">
-              Join the Locker Room
+              {t('joinLockerRoom')}
             </h2>
             <p className="text-xs text-slate-400">
-              One-tap sign in with your Google account — no passwords.
+              {t('oneTapGoogle')}
             </p>
           </div>
 
           {!configLoaded ? (
             <div className="py-4 text-center text-xs text-slate-400">
-              Loading sign-in...
+              {t('loadingApp')}
             </div>
           ) : googleClientId ? (
             <div className="flex flex-col items-center justify-center gap-3 py-1">
@@ -197,15 +225,15 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
               />
               {loading && (
                 <span className="text-xs font-semibold text-[var(--accent)]">
-                  Entering the pitch...
+                  {t('enteringPitch')}
                 </span>
               )}
             </div>
           ) : (
-            <div className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4 text-xs text-amber-200 space-y-2">
-              <div className="font-bold">Google Sign-In Setup Required</div>
-              <p className="text-amber-200/80 leading-relaxed">
-                Add your Google OAuth Client ID to `.env` (`GOOGLE_CLIENT_ID=...`) and restart the server.
+            <div className="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4 text-xs text-amber-300 space-y-1.5 text-center">
+              <div className="font-bold">{t('signInUnavailable')}</div>
+              <p className="opacity-85 leading-relaxed">
+                {t('signInUnavailableDesc')}
               </p>
             </div>
           )}
@@ -219,15 +247,11 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
           <div className="space-y-2 border-t border-[var(--border-subtle)] pt-4">
             <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-black/30 p-3 text-[11px] text-slate-400">
               <Phone className="h-4 w-4 shrink-0 text-[var(--accent)] mt-0.5" />
-              <span>
-                First-time players add their <strong>Moroccan phone number</strong> right after Google sign-in.
-              </span>
+              <span>{t('firstTimePhone')}</span>
             </div>
             <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-black/30 p-3 text-[11px] text-slate-400">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent)] mt-0.5" />
-              <span>
-                New players wait for <strong>admin approval</strong> before accessing the league.
-              </span>
+              <span>{t('waitApprovalHint')}</span>
             </div>
           </div>
         </div>

@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { api } from '../api/client';
+import { useI18n } from '../i18n';
 import type {
   AdminUserRecord,
   AuthUser,
@@ -61,6 +62,7 @@ export function AdminTab({
   onUsersChanged,
   onToast,
 }: AdminTabProps) {
+  const { t } = useI18n();
   const [section, setSection] = useState<'users' | 'teams' | 'settings'>('users');
   const [users, setUsers] = useState<AdminUserRecord[]>([]);
   const [loadingUsers, setLoadingUsers] = useState(true);
@@ -154,10 +156,10 @@ export function AdminTab({
         <div>
           <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
             <Shield className="h-5 w-5 text-[var(--accent)]" />
-            Admin Control Center
+            {t('adminCenter')}
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
-            Approve new player sign-ups, manage teams, and configure tournament rules.
+            {t('adminSubtitle')}
           </p>
         </div>
 
@@ -172,7 +174,7 @@ export function AdminTab({
             }`}
           >
             <UserCheck className="h-3.5 w-3.5" />
-            Users & Approvals
+            {t('usersApprovals')}
             {pendingUsers.length > 0 && (
               <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1.5 text-[10px] font-black text-white">
                 {pendingUsers.length}
@@ -190,7 +192,7 @@ export function AdminTab({
             }`}
           >
             <Users className="h-3.5 w-3.5" />
-            Teams ({teams.length})
+            {t('teamsTab')} ({teams.length})
           </button>
 
           <button
@@ -203,7 +205,7 @@ export function AdminTab({
             }`}
           >
             <Settings className="h-3.5 w-3.5" />
-            App Settings
+            {t('settingsTab')}
           </button>
         </div>
       </div>
@@ -252,7 +254,7 @@ export function AdminTab({
                         className="inline-flex items-center gap-1 rounded-full sport-pill-active px-3 py-1.5 text-xs font-bold disabled:opacity-50"
                       >
                         <Check className="h-3.5 w-3.5" />
-                        Approve
+                        {t('approve')}
                       </button>
                       <button
                         type="button"
@@ -267,7 +269,7 @@ export function AdminTab({
                         className="inline-flex items-center gap-1 rounded-full bg-rose-500/20 px-3 py-1.5 text-xs font-bold text-rose-300 hover:bg-rose-500/30 disabled:opacity-50"
                       >
                         <X className="h-3.5 w-3.5" />
-                        Decline
+                        {t('decline')}
                       </button>
                     </div>
                   </div>
@@ -281,7 +283,7 @@ export function AdminTab({
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
               <div>
                 <h3 className="text-sm font-bold text-white">
-                  All Accounts ({users.length})
+                  {t('allAccounts')} ({users.length})
                 </h3>
                 <p className="text-[11px] text-slate-400">
                   Manage access status, admin privileges, and player profile links.
@@ -296,7 +298,7 @@ export function AdminTab({
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${loadingUsers ? 'animate-spin' : ''}`}
                 />
-                Refresh
+                {t('refresh')}
               </button>
             </div>
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Award, Search, ShieldAlert } from 'lucide-react';
 import type { PlayerStats, Team } from '../types';
+import { useI18n } from '../i18n';
 import { AppSelect } from './AppSelect';
 import { PlayerAvatar } from './PlayerAvatar';
 import { TeamBadge } from './TeamBadge';
@@ -12,6 +13,7 @@ interface StatsTabProps {
 }
 
 export function StatsTab({ playerStats, teams, playerAvatars }: StatsTabProps) {
+  const { t } = useI18n();
   const [search, setSearch] = useState('');
   const [teamFilter, setTeamFilter] = useState<string>('all');
   const [view, setView] = useState<'scorers' | 'cards'>('scorers');
@@ -55,7 +57,7 @@ export function StatsTab({ playerStats, teams, playerAvatars }: StatsTabProps) {
             }`}
           >
             <Award className="h-4 w-4" />
-            Goal Scorers & Assists
+            {t('goalScorersAssists')}
           </button>
           <button
             type="button"
@@ -67,7 +69,7 @@ export function StatsTab({ playerStats, teams, playerAvatars }: StatsTabProps) {
             }`}
           >
             <ShieldAlert className="h-4 w-4" />
-            Yellow & Red Cards
+            {t('yellowRedCards')}
           </button>
         </div>
 
@@ -78,7 +80,7 @@ export function StatsTab({ playerStats, teams, playerAvatars }: StatsTabProps) {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search player..."
+              placeholder={t('searchPlayer')}
               className="rounded-full border border-[var(--border-subtle)] bg-black/40 pl-9 pr-4 py-2 text-xs text-white placeholder:text-slate-500 focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
@@ -86,12 +88,12 @@ export function StatsTab({ playerStats, teams, playerAvatars }: StatsTabProps) {
           <AppSelect
             value={teamFilter}
             onChange={setTeamFilter}
-            title="Filter by Team"
+            title={t('allTeams')}
             pill
             size="sm"
             className="py-2 px-3.5 text-xs"
             options={[
-              { value: 'all', label: 'All Teams' },
+              { value: 'all', label: t('allTeams') },
               ...teams.map((t) => ({
                 value: t.id,
                 label: t.name,

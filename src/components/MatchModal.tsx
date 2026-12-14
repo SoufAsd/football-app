@@ -16,6 +16,7 @@ import type {
   Player,
   Team,
 } from '../types';
+import { useI18n } from '../i18n';
 import {
   getMatchScore,
   sortEventsByMinute,
@@ -43,6 +44,7 @@ export function MatchModal({
   onUpdateMatch,
   onDeleteMatch,
 }: MatchModalProps) {
+  const { t } = useI18n();
   const homeTeam = teams.find((t) => t.id === match.homeTeamId);
   const awayTeam = teams.find((t) => t.id === match.awayTeamId);
   const { homeScore, awayScore } = getMatchScore(match);
@@ -169,7 +171,7 @@ export function MatchModal({
                     : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.12]'
                 }`}
               >
-                Day / Time
+                {t('dayTimeBtn')}
               </button>
             )}
             {isAdmin && onDeleteMatch && (
@@ -343,7 +345,7 @@ export function MatchModal({
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                Timeline ({sortedEvents.length})
+                {t('timeline')} ({sortedEvents.length})
               </button>
             </div>
           </div>
@@ -357,7 +359,7 @@ export function MatchModal({
               <div className="grid grid-cols-12 gap-2">
                 <div className="col-span-5">
                   <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    {activeTeam?.shortName ?? 'Team'} Player
+                    {activeTeam?.shortName ?? t('playerWord')}
                   </label>
                   <AppSelect
                     value={activePlayerId}
@@ -376,7 +378,7 @@ export function MatchModal({
 
                 <div className="col-span-5">
                   <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Assist (Opt.)
+                    {t('assistOpt')}
                   </label>
                   <AppSelect
                     value={activeAssistId}
@@ -399,7 +401,7 @@ export function MatchModal({
 
                 <div className="col-span-2">
                   <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Min
+                    {t('minShort')}
                   </label>
                   <input
                     type="number"
@@ -442,7 +444,7 @@ export function MatchModal({
                       className="inline-flex h-9 items-center gap-1.5 rounded-full sport-pill-active px-4 text-xs font-extrabold disabled:opacity-40 transition"
                     >
                       <Plus className="h-4 w-4" />
-                      Goal
+                      {t('goalBtn')}
                     </button>
                   </div>
                 </div>
@@ -473,7 +475,7 @@ export function MatchModal({
                       className="inline-flex h-9 items-center gap-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 px-4 text-xs font-extrabold text-amber-300 hover:bg-amber-400/30 disabled:opacity-40 transition"
                     >
                       <Plus className="h-4 w-4" />
-                      Yellow
+                      {t('yellowBtn')}
                     </button>
                   </div>
                 </div>
@@ -504,7 +506,7 @@ export function MatchModal({
                       className="inline-flex h-9 items-center gap-1.5 rounded-full bg-rose-500/20 border border-rose-500/40 px-4 text-xs font-extrabold text-rose-300 hover:bg-rose-500/30 disabled:opacity-40 transition"
                     >
                       <Plus className="h-4 w-4" />
-                      Red
+                      {t('redBtn')}
                     </button>
                   </div>
                 </div>
@@ -514,7 +516,7 @@ export function MatchModal({
             <div className="space-y-2">
               {sortedEvents.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] py-10 text-center text-xs text-slate-500">
-                  No events logged yet.
+                  {t('noEventsLogged')}
                 </div>
               ) : (
                 <div className="divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-black/30">
