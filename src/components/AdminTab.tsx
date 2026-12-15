@@ -5,7 +5,6 @@ import {
   Plus,
   PlusCircle,
   RefreshCw,
-  RotateCcw,
   Settings,
   Shield,
   Trash2,
@@ -39,7 +38,6 @@ interface AdminTabProps {
   onUpdateTeam: (team: Team) => void;
   onDeleteTeam: (teamId: string) => void;
   onNewTournament: () => void;
-  onLoadSample: () => void;
   onExportJson: () => void;
   onImportJson: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onUsersChanged: () => void;
@@ -56,7 +54,6 @@ export function AdminTab({
   onUpdateTeam,
   onDeleteTeam,
   onNewTournament,
-  onLoadSample,
   onExportJson,
   onImportJson,
   onUsersChanged,
@@ -654,7 +651,7 @@ export function AdminTab({
               Database & Backup Actions
             </h3>
             <p className="text-xs text-slate-400">
-              All changes are automatically persisted to the SQLite database (`server/data/tournament.db`).
+              All changes are automatically saved to the database.
             </p>
 
             <div className="space-y-2.5 pt-1">
@@ -665,15 +662,6 @@ export function AdminTab({
               >
                 <PlusCircle className="h-4 w-4" />
                 New 30-Player Tournament Setup
-              </button>
-
-              <button
-                type="button"
-                onClick={onLoadSample}
-                className="flex w-full items-center gap-2.5 rounded-2xl border border-[var(--border-subtle)] bg-black/30 px-4 py-3 text-xs font-semibold text-slate-200 hover:bg-white/[0.06] transition"
-              >
-                <RotateCcw className="h-4 w-4 text-slate-400" />
-                Load Sample 30-Player Data
               </button>
 
               <button

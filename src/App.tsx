@@ -14,7 +14,6 @@ import {
   Phone,
   PlusCircle,
   RefreshCw,
-  RotateCcw,
   Shield,
   Sparkles,
   Sun,
@@ -35,10 +34,7 @@ import { OverviewTab } from './components/OverviewTab';
 import { PitchBackdrop } from './components/PitchBackdrop';
 import { StandingsTab } from './components/StandingsTab';
 import { StatsTab } from './components/StatsTab';
-import {
-  createEmptyTournament,
-  createSampleTournament,
-} from './data/seedData';
+import { createEmptyTournament } from './data/seedData';
 import type {
   AuthUser,
   Match,
@@ -921,19 +917,6 @@ export function App() {
                           New 30-Player Setup
                         </button>
 
-                        <button
-                          type="button"
-                          onClick={() => {
-                            commitAdminState(() => createSampleTournament());
-                            setMenuOpen(false);
-                            showToast('Sample 30-player tournament loaded');
-                          }}
-                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium text-slate-200 hover:bg-white/[0.06] transition"
-                        >
-                          <RotateCcw className="h-4 w-4 text-slate-400" />
-                          Load Sample Data
-                        </button>
-
                         <label className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium text-slate-200 hover:bg-white/[0.06] transition">
                           <Upload className="h-4 w-4 text-slate-400" />
                           Import Backup (JSON)
@@ -944,17 +927,17 @@ export function App() {
                             className="hidden"
                           />
                         </label>
+
+                        <button
+                          type="button"
+                          onClick={handleExportJson}
+                          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium text-slate-200 hover:bg-white/[0.06] transition"
+                        >
+                          <Download className="h-4 w-4 text-slate-400" />
+                          Export Backup (JSON)
+                        </button>
                       </>
                     )}
-
-                    <button
-                      type="button"
-                      onClick={handleExportJson}
-                      className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium text-slate-200 hover:bg-white/[0.06] transition"
-                    >
-                      <Download className="h-4 w-4 text-slate-400" />
-                      Export Backup (JSON)
-                    </button>
 
                     <div className="my-1 border-t border-[var(--border-subtle)]" />
 
@@ -1126,27 +1109,29 @@ export function App() {
                           </button>
 
                           {isAdmin && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setActiveTab('admin');
-                                setMenuOpen(false);
-                              }}
-                              className="flex w-full items-center gap-3 rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-left text-xs font-bold text-[var(--accent)] active:scale-[0.99] transition"
-                            >
-                              <Shield className="h-4 w-4" />
-                              Open Admin Control Center
-                            </button>
-                          )}
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setActiveTab('admin');
+                                  setMenuOpen(false);
+                                }}
+                                className="flex w-full items-center gap-3 rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-3 text-left text-xs font-bold text-[var(--accent)] active:scale-[0.99] transition"
+                              >
+                                <Shield className="h-4 w-4" />
+                                Open Admin Control Center
+                              </button>
 
-                          <button
-                            type="button"
-                            onClick={handleExportJson}
-                            className="flex w-full items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-black/30 px-4 py-3 text-left text-xs font-semibold text-slate-200 active:scale-[0.99] transition"
-                          >
-                            <Download className="h-4 w-4 text-slate-400" />
-                            Export Backup (JSON)
-                          </button>
+                              <button
+                                type="button"
+                                onClick={handleExportJson}
+                                className="flex w-full items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-black/30 px-4 py-3 text-left text-xs font-semibold text-slate-200 active:scale-[0.99] transition"
+                              >
+                                <Download className="h-4 w-4 text-slate-400" />
+                                Export Backup (JSON)
+                              </button>
+                            </>
+                          )}
 
                           <button
                             type="button"
@@ -1334,10 +1319,6 @@ export function App() {
               );
               setActiveTab('draw');
               showToast('Fresh 30-player tournament created');
-            }}
-            onLoadSample={() => {
-              commitAdminState(() => createSampleTournament());
-              showToast('Sample 30-player tournament loaded');
             }}
             onExportJson={handleExportJson}
             onImportJson={handleImportJson}
