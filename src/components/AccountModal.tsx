@@ -53,7 +53,7 @@ export function AccountModal({
       const parsed = normalizeMoroccanPhone(phone);
       if (!parsed) {
         setError(
-          'Enter a valid Moroccan phone number (e.g. 06 12 34 56 78 or +212 6 12 34 56 78).'
+          'Enter a valid Moroccan phone number (e.g. 06 12 34 56 78).'
         );
         return;
       }
@@ -159,7 +159,7 @@ export function AccountModal({
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="06 12 34 56 78 or +212 6 12 34 56 78"
+              placeholder="06 12 34 56 78"
               className="w-full rounded-xl border border-[var(--border-subtle)] bg-black/40 px-3.5 py-2 text-sm text-white focus:border-[var(--accent)] focus:outline-none"
             />
           </div>

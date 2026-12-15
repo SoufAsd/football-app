@@ -77,6 +77,24 @@ async function autoAssignNextPlayerSlot(
   return available.id;
 }
 
+async function syncLinkedPlayerName(
+  playerId: string | null,
+  displayName: string
+): Promise<void> {
+  if (!playerId || !displayName.trim()) return;
+  const { state } = await getTournamentState();
+  const target = state.players.find((p) => p.id === playerId);
+  if (!target || target.name === displayName.trim()) return;
+
+  const nextState: TournamentState = {
+    ...state,
+    players: state.players.map((p) =>
+      p.id === playerId ? { ...p, name: displayName.trim() } : p
+    ),
+  };
+  await saveTournamentState(nextState);
+}
+
 function setSessionCookie(res: Response, token: string): void {
   res.cookie(SESSION_COOKIE, token, {
     httpOnly: true,
@@ -264,7 +282,7 @@ app.post('/api/auth/phone', requireSession, async (req: AuthedRequest, res) => {
   if (!normalizedPhone) {
     res.status(400).json({
       error:
-        'Please enter a valid Moroccan phone number (e.g. 06 12 34 56 78 or +212 6 12 34 56 78).',
+        'Please enter a valid Moroccan phone number (e.g. 06 12 34 56 78).',
     });
     return;
   }
@@ -290,6 +308,10 @@ app.post('/api/auth/phone', requireSession, async (req: AuthedRequest, res) => {
     nextDisplay,
     nextAvatarUrl
   );
+
+  if (updated.player_id) {
+    await syncLinkedPlayerName(updated.player_id, updated.display_name);
+  }
 
   if (updated.status === 'pending') {
     notifyAdminNewPlayer(updated).catch(() => {});
@@ -331,7 +353,7 @@ app.patch('/api/auth/account', requireAuth, async (req: AuthedRequest, res) => {
       if (!normalized) {
         res.status(400).json({
           error:
-            'Please enter a valid Moroccan phone number (e.g. 06 12 34 56 78 or +212 6 12 34 56 78).',
+            'Please enter a valid Moroccan phone number (e.g. 06 12 34 56 78).',
         });
         return;
       }
@@ -370,6 +392,10 @@ app.patch('/api/auth/account', requireAuth, async (req: AuthedRequest, res) => {
     nextPlayerId,
     nextAvatarUrl
   );
+
+  if (updated.player_id) {
+    await syncLinkedPlayerName(updated.player_id, updated.display_name);
+  }
 
   res.json({ user: toPublicUser(updated) });
 });
@@ -605,6 +631,10 @@ app.patch(
       nextPlayerId,
       nextDisplay
     );
+
+    if (updated.player_id) {
+      await syncLinkedPlayerName(updated.player_id, updated.display_name);
+    }
 
     if (nextStatus !== 'approved') {
       await deleteUserSessions(targetId);

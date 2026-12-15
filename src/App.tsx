@@ -238,7 +238,7 @@ export function App() {
       const normalized = normalizeMoroccanPhone(phoneInput);
       if (!normalized) {
         setPhoneError(
-          'Enter a valid Moroccan number (e.g. 06 12 34 56 78 or +212 6 12 34 56 78).'
+          'Enter a valid Moroccan number (e.g. 06 12 34 56 78).'
         );
         return;
       }
@@ -339,7 +339,7 @@ export function App() {
                 autoComplete="tel"
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value)}
-                placeholder="06 12 34 56 78 or +212 6 12 34 56 78"
+                placeholder="06 12 34 56 78"
                 className="w-full rounded-xl border border-[var(--border-subtle)] bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-[var(--accent)] focus:outline-none"
               />
             </div>
