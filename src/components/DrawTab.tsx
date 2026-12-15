@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Camera,
   Check,
   ClipboardList,
   Crown,
@@ -12,7 +11,6 @@ import {
 } from 'lucide-react';
 import type { Player, Team } from '../types';
 import { useI18n } from '../i18n';
-import { resizeImageToDataUrl } from '../utils/image';
 import { sortPlayersInOrder } from '../utils/tournament';
 import { AppSelect } from './AppSelect';
 import { PlayerAvatar } from './PlayerAvatar';
@@ -491,36 +489,11 @@ export function DrawTab({
                     <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.06] text-[10px] font-extrabold text-slate-400 tabular-nums">
                       {idx + 1}
                     </span>
-                    <label
-                      className={`relative shrink-0 ${isAdmin ? 'cursor-pointer' : ''}`}
-                      title={isAdmin ? 'Upload player photo' : p.name}
-                    >
-                      <PlayerAvatar
-                        name={p.name}
-                        avatarUrl={playerAvatars[p.id] ?? p.avatarUrl}
-                        size="md"
-                        previewable={!isAdmin}
-                      />
-                      {isAdmin && (
-                        <>
-                          <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-ink)] shadow">
-                            <Camera className="h-2.5 w-2.5" />
-                          </span>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            className="hidden"
-                            onChange={async (e) => {
-                              const file = e.target.files?.[0];
-                              if (!file) return;
-                              const url = await resizeImageToDataUrl(file, 256);
-                              onUpdatePlayer({ ...p, avatarUrl: url });
-                              e.target.value = '';
-                            }}
-                          />
-                        </>
-                      )}
-                    </label>
+                    <PlayerAvatar
+                      name={p.name}
+                      avatarUrl={playerAvatars[p.id] ?? p.avatarUrl}
+                      size="md"
+                    />
                     <div className="min-w-0 flex-1">
                       {isAdmin ? (
                         <input
@@ -606,31 +579,11 @@ export function DrawTab({
                         </td>
                         <td className="py-3 px-3">
                           <div className="flex items-center gap-2.5">
-                            <label
-                              className={`relative shrink-0 ${isAdmin ? 'cursor-pointer' : ''}`}
-                              title={isAdmin ? 'Upload player photo' : p.name}
-                            >
-                              <PlayerAvatar
-                                name={p.name}
-                                avatarUrl={playerAvatars[p.id] ?? p.avatarUrl}
-                                size="sm"
-                                previewable={!isAdmin}
-                              />
-                              {isAdmin && (
-                                <input
-                                  type="file"
-                                  accept="image/*"
-                                  className="hidden"
-                                  onChange={async (e) => {
-                                    const file = e.target.files?.[0];
-                                    if (!file) return;
-                                    const url = await resizeImageToDataUrl(file, 256);
-                                    onUpdatePlayer({ ...p, avatarUrl: url });
-                                    e.target.value = '';
-                                  }}
-                                />
-                              )}
-                            </label>
+                            <PlayerAvatar
+                              name={p.name}
+                              avatarUrl={playerAvatars[p.id] ?? p.avatarUrl}
+                              size="sm"
+                            />
                             {isAdmin ? (
                               <input
                                 type="text"
