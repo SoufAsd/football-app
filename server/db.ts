@@ -544,24 +544,31 @@ export const dbStore = {
   },
 
   listApprovedLinkedUsers: async (): Promise<
-    Array<{ player_id: string; phone: string | null; avatar_url: string | null }>
+    Array<{
+      player_id: string;
+      display_name: string;
+      phone: string | null;
+      avatar_url: string | null;
+    }>
   > => {
     if (isPostgres()) {
       const res = await getPool().query<{
         player_id: string;
+        display_name: string;
         phone: string | null;
         avatar_url: string | null;
       }>(
-        "SELECT player_id, phone, avatar_url FROM users WHERE status = 'approved' AND player_id IS NOT NULL"
+        "SELECT player_id, display_name, phone, avatar_url FROM users WHERE status = 'approved' AND player_id IS NOT NULL"
       );
       return res.rows;
     }
     return getSqlite()
       .prepare(
-        "SELECT player_id, phone, avatar_url FROM users WHERE status = 'approved' AND player_id IS NOT NULL"
+        "SELECT player_id, display_name, phone, avatar_url FROM users WHERE status = 'approved' AND player_id IS NOT NULL"
       )
       .all() as Array<{
       player_id: string;
+      display_name: string;
       phone: string | null;
       avatar_url: string | null;
     }>;

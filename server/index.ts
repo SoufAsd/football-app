@@ -407,6 +407,7 @@ app.get('/api/tournament', requireAuth, async (_req, res) => {
 
   const playerPhones: Record<string, string> = {};
   const playerAvatars: Record<string, string> = {};
+  const playerNames: Record<string, string> = {};
 
   for (const p of state.players) {
     if (p.avatarUrl) {
@@ -414,6 +415,9 @@ app.get('/api/tournament', requireAuth, async (_req, res) => {
     }
   }
   for (const r of linkedRows) {
+    if (r.display_name) {
+      playerNames[r.player_id] = r.display_name;
+    }
     if (r.phone) {
       playerPhones[r.player_id] = r.phone;
     }
@@ -422,8 +426,15 @@ app.get('/api/tournament', requireAuth, async (_req, res) => {
     }
   }
 
+  const syncedState: TournamentState = {
+    ...state,
+    players: state.players.map((p) =>
+      playerNames[p.id] ? { ...p, name: playerNames[p.id] } : p
+    ),
+  };
+
   res.json({
-    state,
+    state: syncedState,
     updatedAt,
     joinedCount: linkedRows.length,
     playerPhones,
